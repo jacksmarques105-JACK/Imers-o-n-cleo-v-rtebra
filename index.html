@@ -409,7 +409,7 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 .uni{overflow:clip}
 .uni .turn{z-index:1}
 .uni .how{position:relative;isolation:isolate}
-.uni .how::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:calc(-1 * clamp(40px,5vw,70px));bottom:calc(-1 * clamp(64px,9vw,120px));background:#fff}
+.uni .how::before{content:"";position:absolute;z-index:-1;left:calc(50% - var(--bleed,50vw));right:calc(50% - var(--bleed,50vw));top:calc(-1 * clamp(40px,5vw,70px));bottom:calc(-1 * clamp(64px,9vw,120px));background:#fff}
 .uni .messy .note{position:relative;transform-origin:50% 6px;will-change:transform;backface-visibility:hidden}
 .uni .messy .note-pic{margin:2px 0 10px;aspect-ratio:4/3;background:#fff;padding:6px 6px 6px;box-shadow:0 2px 4px rgba(0,0,0,.12);rotate:-1.5deg}
 .uni .messy .note.has-pic{opacity:.95;filter:saturate(.9)}
@@ -428,15 +428,20 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 .uni .messy .tape{z-index:3;pointer-events:none;position:absolute;top:-9px;left:50%;width:62px;height:20px;translate:-50% -50%;background:rgba(255,255,255,.55);border:1px solid rgba(0,30,23,.06);box-shadow:0 1px 2px rgba(0,0,0,.08);backdrop-filter:blur(1px)}
 
 /* FAIXA VERDE (reativada a pedido do Jack em 11/12) como fundo da frase de virada */
-.uni .turn{max-width:none;margin:90px 0 0;padding:clamp(70px,9vw,110px) 0;isolation:isolate}
-.uni .turn::before,.uni .turn::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);width:auto;height:auto;translate:none;z-index:-1}
+.uni .turn{max-width:none;margin:90px 0 0;padding:clamp(34px,4vw,50px) 0;isolation:isolate}
+.uni .turn .big::before,.uni .turn .big::after{content:"";position:absolute;left:50%;width:2px;height:44px;background:#7f9a31;translate:-50% 0}
+.uni .turn .big::before{top:-58px}.uni .turn .big::after{bottom:-58px}
+.uni .turn::before,.uni .turn::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - var(--bleed,50vw));right:calc(50% - var(--bleed,50vw));width:auto;height:auto;translate:none;z-index:-1}
 .uni .turn::before{background:var(--deep)}
 .uni .turn::after{background:url("img/quote-bg.webp") center/cover no-repeat;filter:grayscale(1);opacity:.16}
 .uni .turn .big{color:#fff;max-width:760px;margin:0 auto}
 .uni .turn .big b{color:var(--clar)}
-.uni .turn + .how{margin-top:clamp(40px,5vw,70px)}
+.uni .turn + .how{margin-top:clamp(70px,7vw,96px)}
+.uni .turn + .how::before{top:calc(-1 * clamp(70px,7vw,96px))}
 .build-foot{display:flex;flex-direction:column;align-items:center}.build-foot .steps2{align-self:stretch}.build-foot .build-close{text-align:center;max-width:none;margin-inline:auto;text-wrap:balance}
 @media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.uni .messy .note{translate:none}.uni .notes.messy{gap:18px}.uni .turn{margin:60px 0 0}}
+/* Site todo 10% menor no computador, igual ao zoom de 90% do navegador (pedido do Jack, 11/12) */
+@media(min-width:861px){html{zoom:.9;--bleed:calc(50vw / .9)}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Event", "name": "Imersão de Planejamento Estratégico 2027", "startDate": "2027-01-12T09:00:00-03:00", "endDate": "2027-01-12T17:00:00-03:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "organizer": {"@type": "Organization", "name": "Núcleo Vértegra"}, "performer": {"@type": "Person", "name": "Marina Jardim"}, "location": {"@type": "Place", "name": "Wecompany Coworking, Shopping Downtown", "address": {"@type": "PostalAddress", "streetAddress": "Av. das Américas, 500, Bloco 09, Loja 129", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR"}}, "offers": {"@type": "Offer", "price": "497", "priceCurrency": "BRL", "url": "https://pay.kiwify.com.br/toziMoP"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Preciso levar computador?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O Plano Mestre antifalhas é montado no seu computador, junto com a turma. O espaço tem tomadas para todos, para você render o dia todo e levar para casa um sistema já personalizado."}}, {"@type": "Question", "name": "O Plano Mestre antifalhas fica comigo?", "acceptedAnswer": {"@type": "Answer", "text": "Fica. Você monta com os seus dados e usa o ano inteiro, com as revisões já marcadas."}}, {"@type": "Question", "name": "Meu negócio é uma empresa. Serve para mim?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Serve para qualquer tipo de negócio."}}, {"@type": "Question", "name": "O almoço está incluso?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A pausa é das 12h30 às 13h30 e o Shopping Downtown tem várias opções de restaurante perto da sala."}}, {"@type": "Question", "name": "A que horas devo chegar?", "acceptedAnswer": {"@type": "Answer", "text": "A recepção é das 8h às 9h, com café. Começamos às 9h em ponto e encerramos até as 17h."}}]}]}</script>
 </head>
@@ -445,7 +450,7 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 <!-- HERO -->
 <section class="hero">
   <div class="hero-media" id="heroMedia">
-    <img src="img/marina-hero.webp" width="1068" height="1600" alt="Marina Jardim segurando um notebook, em frente a uma janela" fetchpriority="high">
+    <video class="hv" id="heroV0" src="video/hero-1.mp4" muted playsinline autoplay preload="auto" aria-hidden="true"></video>
   </div>
   <div class="wrap hero-in">
     <div class="brand">Núcleo Vértegra.</div>
@@ -600,7 +605,7 @@ FIM DO ANTES E DEPOIS GUARDADO -->
       <a class="btn" data-buy href="#investimento">Eu quero a minha cadeira</a>
     </div>
     <figure class="plan">
-      <img src="img/sala-esboco.webp" width="900" height="1125" loading="lazy" alt="Esboço a lápis de uma sala de reunião com mesa e cadeiras">
+      <img src="img/sala-esboco-880.webp" srcset="img/sala-esboco-520.webp 520w, img/sala-esboco-880.webp 880w" sizes="(max-width:860px) 260px, 440px" width="880" height="1100" loading="lazy" decoding="async" alt="Esboço a lápis de uma sala de reunião com mesa e cadeiras">
     </figure>
   </div>
 </section>
@@ -791,34 +796,41 @@ FIM DO ANTES E DEPOIS GUARDADO -->
 
   const sh = document.getElementById('sheet');
   if (sh) { if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { sh.classList.add('on'); io.disconnect(); } }), { threshold: .45 }); io.observe(sh); } else sh.classList.add('on'); }
-  if (HERO_VIDEOS.length) {
-    const hm = document.getElementById('heroMedia'), img = hm.querySelector('img');
+  const hm = document.getElementById('heroMedia'), v0 = document.getElementById('heroV0');
+  if (!HERO_VIDEOS.length) {
+    /* sem vídeos: mostra a foto da Marina */
+    if (v0) v0.remove();
+    const ph = new Image(); ph.src = 'img/marina-hero.webp'; ph.width = 1068; ph.height = 1600; ph.alt = 'Marina Jardim segurando um notebook, em frente a uma janela'; hm.appendChild(ph);
+  } else {
+    /* nada aparece antes do vídeo: o primeiro entra com fade só quando começa a rodar */
     const vids = HERO_VIDEOS.map((src, i) => {
-      const v = document.createElement('video');
+      let v = (i === 0 && v0) ? v0 : document.createElement('video');
       v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
-      v.playsInline = true; v.preload = i === 0 ? 'auto' : 'metadata'; v.src = src;
-      v.setAttribute('aria-hidden', 'true'); v.className = 'hv' + (i === 0 ? ' on' : '');
-      hm.insertBefore(v, img); return v;
+      v.playsInline = true;
+      if (v !== v0) { v.preload = i === 1 ? 'auto' : 'metadata'; v.src = src; v.setAttribute('aria-hidden', 'true'); v.className = 'hv'; hm.appendChild(v); }
+      return v;
     });
     let cur = 0;
     const next = () => {
       const old = vids[cur]; cur = (cur + 1) % vids.length; const nv = vids[cur];
-      nv.currentTime = 0; nv.play().catch(() => {}); nv.classList.add('on'); old.classList.remove('on');
+      nv.preload = 'auto'; nv.currentTime = 0; nv.play().catch(() => {}); nv.classList.add('on'); old.classList.remove('on');
       setTimeout(() => old.pause(), 900);
     };
     vids.forEach(v => v.addEventListener('ended', next));
-    vids[0].autoplay = true; vids[0].setAttribute('autoplay', '');
-    const start = () => vids[cur].play().then(() => img.classList.add('off')).catch(() => {});
+    const show0 = () => vids[0].classList.add('on');
+    if (!vids[0].paused && vids[0].currentTime > 0) show0();
+    vids[0].addEventListener('playing', show0, { once: true });
+    vids[0].addEventListener('timeupdate', show0, { once: true });
+    const start = () => vids[cur].play().catch(() => {});
     start();
     /* Se o navegador bloquear o autoplay, tenta de novo no primeiro toque ou rolagem */
     ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(ev => addEventListener(ev, start, { once: true, passive: true }));
-    vids[0].addEventListener('playing', () => img.classList.add('off'), { once: true });
     /* Reserva: se em 2,5 s nenhum vídeo estiver rodando (navegador ou bloqueador impediu),
-       troca por uma imagem animada com os mesmos 3 vídeos, que roda em qualquer navegador */
+       troca por uma imagem animada com os mesmos vídeos, que roda em qualquer navegador */
     setTimeout(() => {
       if (vids.some(v => !v.paused && v.currentTime > 0)) return;
-      const a = new Image(); a.alt = ''; a.setAttribute('aria-hidden', 'true'); a.className = 'hv on';
-      a.onload = () => { hm.insertBefore(a, img); vids.forEach(v => { v.pause(); v.remove(); }); img.classList.add('off'); };
+      const a = new Image(); a.alt = ''; a.setAttribute('aria-hidden', 'true'); a.className = 'hv';
+      a.onload = () => { hm.appendChild(a); vids.forEach(v => { v.pause(); v.remove(); }); requestAnimationFrame(() => a.classList.add('on')); };
       a.src = HERO_ANIM;
     }, 2500);
   }
