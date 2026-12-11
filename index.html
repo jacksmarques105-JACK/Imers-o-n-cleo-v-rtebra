@@ -348,6 +348,7 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 .steps2 li:last-child{border-bottom:1px solid var(--line)}
 .steps2 li::before{content:counter(s);position:absolute;left:0;top:13px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--clar);font-weight:800;font-size:15px;display:grid;place-items:center}
 .steps2 h3{font-size:18px;margin:0}
+.build-close{font-size:19px;line-height:1.45;color:var(--ink);font-weight:600;margin:0 0 24px;max-width:520px}
 .steps2 p{margin:4px 0 0;color:var(--mute);font-size:16px;line-height:1.45}
 .doc{position:relative;margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 40px 70px -40px rgba(0,30,23,.45);rotate:1.2deg}
 .doc-bar{display:flex;align-items:center;gap:7px;padding:13px 18px;border-bottom:1px solid var(--line)}
@@ -394,7 +395,7 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 .planner .btn{width:100%;white-space:nowrap}
 @media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.uni .messy .note{translate:none}.uni .notes.messy{gap:18px}.uni .turn{margin:50px auto 40px}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Event", "name": "Imersão de Planejamento Estratégico 2027", "startDate": "2027-01-12T09:00:00-03:00", "endDate": "2027-01-12T17:00:00-03:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "organizer": {"@type": "Organization", "name": "Núcleo Vértegra"}, "performer": {"@type": "Person", "name": "Marina Jardim"}, "location": {"@type": "Place", "name": "Wecompany Coworking, Shopping Downtown", "address": {"@type": "PostalAddress", "streetAddress": "Av. das Américas, 500, Bloco 09, Loja 129", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR"}}, "offers": {"@type": "Offer", "price": "616.80", "priceCurrency": "BRL", "url": "https://pay.kiwify.com.br/toziMoP"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Preciso levar computador?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O Plano Mestre é montado no seu computador, junto com a turma. O espaço tem tomadas para todos, para você render o dia todo e levar para casa um sistema já personalizado."}}, {"@type": "Question", "name": "O Plano Mestre antifalhas fica comigo?", "acceptedAnswer": {"@type": "Answer", "text": "Fica. Você monta com os seus dados e usa o ano inteiro, com as revisões já marcadas."}}, {"@type": "Question", "name": "Meu negócio é uma empresa. Serve para mim?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Serve para qualquer tipo de negócio."}}, {"@type": "Question", "name": "O almoço está incluso?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A pausa é das 12h30 às 13h30 e o Shopping Downtown tem várias opções de restaurante perto da sala."}}, {"@type": "Question", "name": "A que horas devo chegar?", "acceptedAnswer": {"@type": "Answer", "text": "A recepção é das 8h às 9h, com café. Começamos às 9h em ponto e encerramos até as 17h."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Event", "name": "Imersão de Planejamento Estratégico 2027", "startDate": "2027-01-12T09:00:00-03:00", "endDate": "2027-01-12T17:00:00-03:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "organizer": {"@type": "Organization", "name": "Núcleo Vértegra"}, "performer": {"@type": "Person", "name": "Marina Jardim"}, "location": {"@type": "Place", "name": "Wecompany Coworking, Shopping Downtown", "address": {"@type": "PostalAddress", "streetAddress": "Av. das Américas, 500, Bloco 09, Loja 129", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR"}}, "offers": {"@type": "Offer", "price": "616.80", "priceCurrency": "BRL", "url": "https://pay.kiwify.com.br/toziMoP"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Preciso levar computador?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O Plano Mestre antifalhas é montado no seu computador, junto com a turma. O espaço tem tomadas para todos, para você render o dia todo e levar para casa um sistema já personalizado."}}, {"@type": "Question", "name": "O Plano Mestre antifalhas fica comigo?", "acceptedAnswer": {"@type": "Answer", "text": "Fica. Você monta com os seus dados e usa o ano inteiro, com as revisões já marcadas."}}, {"@type": "Question", "name": "Meu negócio é uma empresa. Serve para mim?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Serve para qualquer tipo de negócio."}}, {"@type": "Question", "name": "O almoço está incluso?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A pausa é das 12h30 às 13h30 e o Shopping Downtown tem várias opções de restaurante perto da sala."}}, {"@type": "Question", "name": "A que horas devo chegar?", "acceptedAnswer": {"@type": "Answer", "text": "A recepção é das 8h às 9h, com café. Começamos às 9h em ponto e encerramos até as 17h."}}]}]}</script>
 </head>
 <body>
 
@@ -478,18 +479,18 @@ FIM DA FAIXA GUARDADA -->
   <div class="wrap build-in">
     <div class="build-txt">
       <h2>O que você <b>leva para casa</b></h2>
-      <p class="lead mute">Um dia inteiro para olhar o seu negócio de forma estratégica e montar o seu <b>Plano Mestre antifalhas de 2027</b>. Com a Marina guiando, você alimenta um sistema com os seus próprios dados, no seu notebook, junto com a turma.</p>
+      <p class="lead mute">Um dia inteiro para olhar para o seu negócio de forma estratégica e montar o seu <b>Plano Mestre antifalhas de 2027</b>. No dia 12 de janeiro, a Marina Jardim vai te guiar, passo a passo, junto com toda a turma. No seu notebook, você alimenta um sistema com os seus próprios dados e com tudo o que aprender ali, para montar um planejamento realmente antifalhas.</p>
       <ol class="steps2">
-        <li><h3>O balanço do seu 2026</h3><p>O que funcionou, o que travou e o que não vale repetir.</p></li>
-        <li><h3>Os seus números de 2027</h3><p>Quais números acompanhar para terminar o ano com a meta cumprida.</p></li>
-        <li><h3>Metas destrinchadas de T1 a T4</h3><p>Com ações para as áreas da empresa que mais precisam de atenção.</p></li>
-        <li><h3>Revisões na agenda</h3><p>Todas as datas para olhar os números e corrigir a direção ao longo de 2027.</p></li>
+        <li><h3>O balanço do seu 2026</h3><p>O que funcionou, o que travou e o que não vale a pena repetir.</p></li>
+        <li><h3>Os seus números de 2027</h3><p>Quais números acompanhar para terminar 2027 cumprindo a sua meta.</p></li>
+        <li><h3>Metas destrinchadas de T1 a T4</h3><p>Suas metas divididas por trimestre, com ações para as áreas da empresa que mais precisam de atenção.</p></li>
+        <li><h3>Revisões já na sua agenda</h3><p>Todas as datas para olhar os números, entender se a direção está certa e corrigir o que for preciso ao longo de 2027.</p></li>
       </ol>
+      <p class="build-close">Você sai de lá com o seu ano estruturado estrategicamente e um sistema de planejamento pronto para usar.</p>
       <a class="btn" data-buy href="#investimento">Garantir minha vaga</a>
-      <p class="sub">Você sai no dia 12 com o sistema pronto para usar no dia 13.</p>
     </div>
-    <figure class="doc" aria-label="Ilustração do Plano Mestre com balanço de 2026, metas por trimestre, calendário de 2027 e revisões marcadas">
-      <div class="doc-bar"><span></span><span></span><span></span><b>Plano Mestre 2027</b></div>
+    <figure class="doc" aria-label="Ilustração do Plano Mestre antifalhas com balanço de 2026, metas por trimestre, calendário de 2027 e revisões marcadas">
+      <div class="doc-bar"><span></span><span></span><span></span><b>Plano Mestre antifalhas 2027</b></div>
       <div class="doc-body">
         <div class="blk"><h4>Balanço 2026</h4>
           <div class="bal"><div><small>funcionou</small><i style="width:90%"></i><i style="width:70%"></i></div><div><small>travou</small><i style="width:80%"></i><i style="width:55%"></i></div><div><small>não repetir</small><i style="width:75%"></i><i style="width:45%"></i></div></div></div>
@@ -500,7 +501,7 @@ FIM DA FAIXA GUARDADA -->
         <div class="blk"><h4>Revisões</h4>
           <ul class="rev"><li class="ok">Revisão mensal <b>data marcada</b></li><li>Revisão do 1º trimestre</li><li>Revisão do semestre</li></ul></div>
       </div>
-      <figcaption class="doc-note">montado por você, no dia 12</figcaption>
+      <figcaption class="doc-note">sistema seu, com seus dados</figcaption>
     </figure>
   </div>
 </section>
@@ -513,9 +514,9 @@ FIM DA FAIXA GUARDADA -->
     </div>
       <ol class="tl">
         <li class="r" style="--f:1.9"><span class="t">8h</span><b>Recepção</b><p>Recepção e café.</p></li>
-        <li class="mn" style="--f:3.5"><span class="t">9h</span><b>Manhã</b><p>Balanço de 2026, direção estratégica, áreas e táticas de foco.</p></li>
+        <li class="mn" style="--f:3.5"><span class="t">9h</span><b>Manhã</b><p>Olhar o balanço de 2026, construir o plano e a direção estratégica, definir as áreas de foco e as táticas de foco.</p></li>
         <li class="al" style="--f:1.5"><span class="t">12h30</span><b>Almoço</b><p>Pausa para almoço.</p></li>
-        <li class="tr" style="--f:3.5"><span class="t">13h30</span><b>Tarde</b><p>Continuação da construção do Plano Mestre.</p></li>
+        <li class="tr" style="--f:3.5"><span class="t">13h30</span><b>Tarde</b><p>Continuação da construção do Plano Mestre antifalhas.</p></li>
         <li class="sd" style="--f:2"><span class="t">17h</span><b>Saída</b><p>Encerramento.</p></li>
       </ol>
   </div>
@@ -596,7 +597,7 @@ FIM DA FAIXA GUARDADA -->
       </div>
       <ul>
         <li>Imersão presencial de um dia</li>
-        <li>Construção do Plano Mestre 2027</li>
+        <li>Construção do Plano Mestre antifalhas 2027</li>
         <li>Direcionamento estratégico anual</li>
         <li>Metas e calendário de execução</li>
         <li>Revisões mensais e trimestrais mapeadas</li>
@@ -613,7 +614,7 @@ FIM DA FAIXA GUARDADA -->
 <section>
   <div class="wrap col">
     <h2>Perguntas <b>frequentes</b></h2>
-    <details><summary>Preciso levar computador?</summary><p>Sim. O Plano Mestre é montado no seu computador, junto com a turma. O espaço tem tomadas para todos, para você render o dia todo e levar para casa um sistema já personalizado.</p></details>
+    <details><summary>Preciso levar computador?</summary><p>Sim. O Plano Mestre antifalhas é montado no seu computador, junto com a turma. O espaço tem tomadas para todos, para você render o dia todo e levar para casa um sistema já personalizado.</p></details>
     <details><summary>O Plano Mestre antifalhas fica comigo?</summary><p>Fica. Você monta com os seus dados e usa o ano inteiro, com as revisões já marcadas.</p></details>
     <details><summary>Meu negócio é uma empresa. Serve para mim?</summary><p>Sim. Serve para qualquer tipo de negócio.</p></details>
     <details><summary>O almoço está incluso?</summary><p>Não. A pausa é das 12h30 às 13h30 e o Shopping Downtown tem várias opções de restaurante perto da sala.</p></details>
