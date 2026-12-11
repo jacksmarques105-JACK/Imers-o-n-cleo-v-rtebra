@@ -374,6 +374,25 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 .doc-note{position:absolute;right:-18px;bottom:-46px;background:var(--yel2);font-family:'Open Sans',sans-serif;font-style:italic;font-size:16px;font-weight:700;padding:12px 16px 14px;rotate:-4deg;box-shadow:0 10px 16px -10px rgba(0,0,0,.35);max-width:170px;line-height:1.05}
 @media(max-width:860px){.build-in{grid-template-columns:minmax(0,1fr)}.doc{rotate:0deg;margin:0 0 56px;order:3}.build-in{gap:0}.build-txt{display:contents}.build-txt h2{order:1}.build .lead{order:2}.steps2{order:4}.build .btn{order:5;justify-self:start}.build .sub{order:6}.doc-body{gap:12px}.doc-note{right:8px}}
 @media(max-width:420px){.doc-body{padding:14px;gap:10px}.blk{padding:10px 10px 12px}.blk h4{font-size:13px}.q{height:70px}.rev{font-size:12px}}
+
+.uni .notes.messy{gap:10px;margin:36px 0 10px}
+.uni .messy .note{opacity:.72;filter:saturate(.6);box-shadow:0 6px 10px -8px rgba(0,0,0,.25)}
+.uni .messy .note:nth-child(1){rotate:-6deg;translate:0 8px}
+.uni .messy .note:nth-child(2){rotate:4deg;translate:-6px -6px}
+.uni .messy .note:nth-child(3){rotate:-3deg;translate:-14px 14px}
+.uni .messy .note span{text-decoration:line-through;text-decoration-color:rgba(0,30,23,.35)}
+.uni .turn{text-align:center;margin:70px auto 60px;max-width:760px;position:relative;padding:28px 0}
+.uni .turn::before,.uni .turn::after{content:"";position:absolute;left:50%;width:2px;height:40px;background:#7f9a31;translate:-50% 0}
+.uni .turn::before{top:-40px}.uni .turn::after{bottom:-40px}
+.uni .turn .big{margin:0}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,70px);align-items:center}
+.planner{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 30px 30px;box-shadow:0 24px 40px -28px rgba(0,30,23,.4)}
+.planner .steps2{margin:0 0 22px}
+.planner .steps2 li{border-color:#dfe7d2;background:transparent}
+.planner-foot{font-size:19px;margin:0 0 20px;color:var(--ink)}
+.planner-foot b{color:#7f9a31}
+.planner .btn{width:100%;white-space:nowrap}
+@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.uni .messy .note{translate:none}.uni .notes.messy{gap:18px}.uni .turn{margin:50px auto 40px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Event", "name": "Imersão de Planejamento Estratégico 2027", "startDate": "2027-01-12T09:00:00-03:00", "endDate": "2027-01-12T17:00:00-03:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "organizer": {"@type": "Organization", "name": "Núcleo Vértegra"}, "performer": {"@type": "Person", "name": "Marina Jardim"}, "location": {"@type": "Place", "name": "Wecompany Coworking, Shopping Downtown", "address": {"@type": "PostalAddress", "streetAddress": "Av. das Américas, 500, Bloco 09, Loja 129", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR"}}, "offers": {"@type": "Offer", "price": "616.80", "priceCurrency": "BRL", "url": "https://pay.kiwify.com.br/toziMoP"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Preciso levar computador?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O Plano Mestre é montado no seu computador, junto com a turma. O espaço tem tomadas para todos, para você render o dia todo e levar para casa um sistema já personalizado."}}, {"@type": "Question", "name": "O Plano Mestre antifalhas fica comigo?", "acceptedAnswer": {"@type": "Answer", "text": "Fica. Você monta com os seus dados e usa o ano inteiro, com as revisões já marcadas."}}, {"@type": "Question", "name": "Meu negócio é uma empresa. Serve para mim?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Serve para qualquer tipo de negócio."}}, {"@type": "Question", "name": "O almoço está incluso?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A pausa é das 12h30 às 13h30 e o Shopping Downtown tem várias opções de restaurante perto da sala."}}, {"@type": "Question", "name": "A que horas devo chegar?", "acceptedAnswer": {"@type": "Answer", "text": "A recepção é das 8h às 9h, com café. Começamos às 9h em ponto e encerramos até as 17h."}}]}]}</script>
 </head>
@@ -393,39 +412,35 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
   </div>
 </section>
 
-<!-- DOR -->
-<section class="desk">
+<!-- DOR + COMO (unificadas) -->
+<section class="desk uni">
   <div class="wrap">
     <div class="col">
       <h2>Chega de começar o ano com metas e terminar sem saber <b>quanto alcançou</b>.</h2>
       <p class="lead mute">Todo negócio que quer durar em 2027 precisa de um plano que seja executado de verdade. Um plano que realmente seja <b>mapeado</b>, colocado em <b>prática</b> e <b>revisado</b> ao longo do ano. Não um plano feito em janeiro, perdido em março, e em dezembro você vê que ficou um monte de coisa para trás.</p>
     </div>
-    <div class="notes">
+    <div class="notes messy">
       <div class="note"><b>Janeiro</b><span>Plano feito, metas no papel.</span></div>
       <div class="note"><b>Março</b><span>O plano já se perdeu na rotina.</span></div>
       <div class="note"><b>Dezembro</b><span>Um monte de coisa ficou para trás.</span></div>
     </div>
-    <div class="col">
+    <div class="turn">
       <p class="big">Seu negócio precisa de um planejamento que esteja <b>blindado de falhas</b>.</p>
     </div>
-  </div>
-</section>
-
-<!-- COMO -->
-<section class="desk como">
-  <div class="wrap">
-    <div class="col">
-      <h2>Como vamos fazer isso em <b>um único dia</b>.</h2>
-      <p class="lead mute">Na imersão, a Marina Jardim passa o dia com você. Às vezes você já bateu o faturamento, mas falta algo na sua estrutura, como eficiência operacional.</p>
-    </div>
-    <div class="notes">
-      <div class="note"><b>1º Olhar para 2026</b><span>Metas alcançadas, projetos que ficaram para trás e o que falta na sua estrutura.</span></div>
-      <div class="note"><b>2º Olhar para 2027</b><span>Visão estratégica do ano.</span></div>
-      <div class="note"><b>Resultado</b><span>Plano montado em um dia.</span></div>
-    </div>
-    <div class="col">
-      <p class="big">Presencial, numa <b>sala seleta de 20 pessoas</b>.</p>
-      <div class="ba-cta" style="justify-content:flex-start;margin-top:30px"><a class="btn" data-buy href="#investimento">Garantir minha cadeira</a></div>
+    <div class="how">
+      <div class="how-txt">
+        <h2>Como vamos fazer isso em <b>um único dia</b>.</h2>
+        <p class="lead mute">Na imersão, a Marina Jardim passa o dia com você. Às vezes você já bateu o faturamento, mas falta algo na sua estrutura, como eficiência operacional.</p>
+      </div>
+      <div class="planner">
+        <ol class="steps2">
+          <li><h3>Olhar para 2026</h3><p>Metas alcançadas, projetos que ficaram para trás e o que falta na sua estrutura.</p></li>
+          <li><h3>Olhar para 2027</h3><p>Visão estratégica do ano.</p></li>
+          <li><h3>Resultado</h3><p>Plano montado em um dia.</p></li>
+        </ol>
+        <p class="planner-foot">Presencial, numa <b>sala seleta de 20 pessoas</b>.</p>
+        <a class="btn" data-buy href="#investimento">Garantir minha cadeira</a>
+      </div>
     </div>
   </div>
 </section>
