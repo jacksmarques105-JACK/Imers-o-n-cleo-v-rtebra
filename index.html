@@ -382,7 +382,7 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 @media(max-width:860px){.build-in{grid-template-columns:minmax(0,1fr)}.doc{rotate:0deg;margin:0 0 56px;order:3}.build-in{gap:0}.build-txt{display:contents}.build-txt h2{order:1}.build-intro{order:2}.build-foot{order:4}.build .sub{order:6}.doc-body{gap:12px}.doc-note{right:8px}}
 @media(max-width:420px){.doc-body{padding:14px;gap:10px}.blk{padding:10px 10px 12px}.blk h4{font-size:13px}.q{height:70px}.rev{font-size:12px}}
 
-.uni .notes.messy{gap:10px;margin:64px auto 10px}
+.uni .notes.messy{gap:22px;margin:64px auto 10px}
 .uni .messy .note{opacity:.72;filter:saturate(.6);box-shadow:0 6px 10px -8px rgba(0,0,0,.25)}
 .uni .messy .note:nth-child(1){rotate:-6deg;translate:0 8px}
 .uni .messy .note:nth-child(2){rotate:4deg;translate:-6px -6px}
@@ -395,7 +395,7 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 .uni > .wrap > .col:first-child{text-align:center;margin-inline:auto;max-width:860px}
 .uni > .wrap > .col:first-child .lead{margin-inline:auto}
 .uni .h2-2l{margin-bottom:30px}
-.br-d{display:none}@media(min-width:861px){.uni > .wrap > .col:first-child{max-width:none}.uni .h2-2l{max-width:none;font-size:clamp(34px,3.6vw,50px);white-space:nowrap}.uni .h2-2l .br-d{display:inline}.uni > .wrap > .col:first-child .lead{max-width:860px}}
+.br-d{display:none}@media(min-width:861px){.uni > .wrap > .col:first-child{max-width:none}.uni .h2-2l{max-width:none;font-size:clamp(34px,3.6vw,50px);white-space:nowrap}.uni .h2-2l .br-d{display:inline}.uni > .wrap > .col:first-child .lead{max-width:min(740px,54vw)}}
 .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,70px);align-items:center}
 .planner{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 30px 30px;box-shadow:0 24px 40px -28px rgba(0,30,23,.4)}
 .planner .steps2{margin:0 0 22px}
@@ -412,7 +412,9 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 .uni .how::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:calc(-1 * clamp(40px,5vw,70px));bottom:calc(-1 * clamp(64px,9vw,120px));background:#fff}
 .uni .messy .note{position:relative;transform-origin:50% 6px;will-change:transform;backface-visibility:hidden}
 .uni .messy .note-pic{margin:2px 0 10px;aspect-ratio:4/3;background:#fff;padding:6px 6px 6px;box-shadow:0 2px 4px rgba(0,0,0,.12);rotate:-1.5deg}
-.uni .messy .note-pic img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.02)}
+.uni .messy .note.has-pic{opacity:.95;filter:saturate(.9)}
+.uni .messy .note.has-pic > span{display:block;font-size:16px;padding-right:4px}
+.uni .messy .note-pic img{display:block;width:100%;height:100%;object-fit:cover;filter:contrast(1.05)}
 .uni .messy .note-pic.vazio{background:repeating-linear-gradient(45deg,#eef1e6 0 10px,#e4e8da 10px 20px);border:6px solid #fff}
 .uni .messy .curl{display:none;position:absolute;bottom:-1px;width:74px;height:74px;pointer-events:none;will-change:transform;transform:scale(0)}
 .uni .messy .curl.r{right:-1px;transform-origin:100% 100%;background:
@@ -454,7 +456,7 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
     <div class="notes messy">
       <div class="note has-pic"><b>Janeiro</b><figure class="note-pic"><img src="img/postit-janeiro.webp" alt="Quadro de planejamento esquecido na parede, com teia de aranha" loading="lazy" onerror="this.parentNode.classList.add('vazio');this.remove()"></figure><span>Plano feito, metas no papel.</span></div>
       <div class="note has-pic"><b>Março</b><figure class="note-pic"><img src="img/postit-marco.webp" alt="Quadro de planejamento esquecido com teia de aranha enquanto alguém trabalha no notebook" loading="lazy" onerror="this.parentNode.classList.add('vazio');this.remove()"></figure><span>O plano já se perdeu na rotina.</span></div>
-      <div class="note"><b>Dezembro</b><span>Um monte de coisa ficou para trás.</span></div>
+      <div class="note has-pic"><b>Dezembro</b><figure class="note-pic"><img src="img/postit-dezembro.webp" alt="Calendário de dezembro cheio de dias riscados, com papéis amassados na mesa" loading="lazy" onerror="this.parentNode.classList.add('vazio');this.remove()"></figure><span>Um monte de coisa ficou para trás.</span></div>
     </div>
     <div class="turn">
       <p class="big">Seu negócio precisa de um planejamento que esteja <b>blindado de falhas</b>.</p>
