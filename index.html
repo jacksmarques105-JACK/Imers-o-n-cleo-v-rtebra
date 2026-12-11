@@ -409,8 +409,19 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 .uni .how{position:relative;isolation:isolate}
 .uni .how::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:calc(-1 * clamp(40px,5vw,70px));bottom:calc(-1 * clamp(64px,9vw,120px));background:#fff}
 .uni .messy .note{position:relative;transform-origin:50% 6px;will-change:transform;backface-visibility:hidden}
+.uni .messy .note-pic{margin:2px 0 10px;aspect-ratio:4/3;background:#fff;padding:6px 6px 6px;box-shadow:0 2px 4px rgba(0,0,0,.12);rotate:-1.5deg}
+.uni .messy .note-pic img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.02)}
+.uni .messy .note-pic.vazio{background:repeating-linear-gradient(45deg,#eef1e6 0 10px,#e4e8da 10px 20px);border:6px solid #fff}
+.uni .messy .curl{position:absolute;bottom:-1px;width:74px;height:74px;pointer-events:none;will-change:transform;transform:scale(0)}
+.uni .messy .curl.r{right:-1px;transform-origin:100% 100%;background:
+ linear-gradient(to top left,var(--wall) 0 calc(50% - 1px),rgba(0,0,0,.18) 50%,transparent 50%),
+ linear-gradient(to top left,transparent 50%,rgba(0,0,0,.22) 50%,rgba(255,255,255,.95) 58%,#f7f8ef 78%,#e9ecdc 100%);
+ border-top-left-radius:2px 74px;filter:drop-shadow(-3px -3px 4px rgba(0,0,0,.12))}
+.uni .messy .curl.l{left:-1px;transform-origin:0 100%;background:
+ linear-gradient(to top right,var(--wall) 0 calc(50% - 1px),rgba(0,0,0,.18) 50%,transparent 50%),
+ linear-gradient(to top right,transparent 50%,rgba(0,0,0,.22) 50%,rgba(255,255,255,.95) 58%,#f7f8ef 78%,#e9ecdc 100%);
+ border-top-right-radius:2px 74px;filter:drop-shadow(3px -3px 4px rgba(0,0,0,.12))}
 .uni .messy .note::before{content:"";position:absolute;top:-9px;left:50%;width:62px;height:20px;translate:-50% 0;rotate:-2deg;background:rgba(255,255,255,.55);border:1px solid rgba(0,30,23,.06);box-shadow:0 1px 2px rgba(0,0,0,.08);backdrop-filter:blur(1px)}
-.uni .messy .note::after{content:"";position:absolute;right:0;bottom:0;width:46px;height:46px;pointer-events:none;opacity:var(--curl,0);transform-origin:100% 100%;scale:var(--cs,.4);background:linear-gradient(135deg,rgba(0,0,0,0) 48%,rgba(0,0,0,.10) 50%,rgba(255,255,255,.75) 56%,rgba(240,240,225,.9) 100%);border-top-left-radius:6px 30px}
 @media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.uni .messy .note{translate:none}.uni .notes.messy{gap:18px}.uni .turn{margin:50px auto 40px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Event", "name": "Imersão de Planejamento Estratégico 2027", "startDate": "2027-01-12T09:00:00-03:00", "endDate": "2027-01-12T17:00:00-03:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "organizer": {"@type": "Organization", "name": "Núcleo Vértegra"}, "performer": {"@type": "Person", "name": "Marina Jardim"}, "location": {"@type": "Place", "name": "Wecompany Coworking, Shopping Downtown", "address": {"@type": "PostalAddress", "streetAddress": "Av. das Américas, 500, Bloco 09, Loja 129", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR"}}, "offers": {"@type": "Offer", "price": "497", "priceCurrency": "BRL", "url": "https://pay.kiwify.com.br/toziMoP"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Preciso levar computador?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O Plano Mestre antifalhas é montado no seu computador, junto com a turma. O espaço tem tomadas para todos, para você render o dia todo e levar para casa um sistema já personalizado."}}, {"@type": "Question", "name": "O Plano Mestre antifalhas fica comigo?", "acceptedAnswer": {"@type": "Answer", "text": "Fica. Você monta com os seus dados e usa o ano inteiro, com as revisões já marcadas."}}, {"@type": "Question", "name": "Meu negócio é uma empresa. Serve para mim?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Serve para qualquer tipo de negócio."}}, {"@type": "Question", "name": "O almoço está incluso?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A pausa é das 12h30 às 13h30 e o Shopping Downtown tem várias opções de restaurante perto da sala."}}, {"@type": "Question", "name": "A que horas devo chegar?", "acceptedAnswer": {"@type": "Answer", "text": "A recepção é das 8h às 9h, com café. Começamos às 9h em ponto e encerramos até as 17h."}}]}]}</script>
@@ -439,7 +450,7 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
       <p class="lead mute">Todo negócio que quer durar em 2027 precisa de um plano que seja executado de verdade. Um plano que realmente seja <b>mapeado</b>, colocado em <b>prática</b> e <b>revisado</b> ao longo do ano. Não um plano feito em janeiro, perdido em março, e em dezembro você vê que ficou um monte de coisa para trás.</p>
     </div>
     <div class="notes messy">
-      <div class="note"><b>Janeiro</b><span>Plano feito, metas no papel.</span></div>
+      <div class="note has-pic"><b>Janeiro</b><figure class="note-pic"><img src="img/postit-janeiro.webp" alt="Quadro de planejamento esquecido na parede, com teia de aranha" loading="lazy" onerror="this.parentNode.classList.add('vazio');this.remove()"></figure><span>Plano feito, metas no papel.</span></div>
       <div class="note"><b>Março</b><span>O plano já se perdeu na rotina.</span></div>
       <div class="note"><b>Dezembro</b><span>Um monte de coisa ficou para trás.</span></div>
     </div>
@@ -823,7 +834,12 @@ FIM DO ANTES E DEPOIS GUARDADO -->
   var box=document.querySelector('.uni .notes.messy'); if(!box) return;
   var els=[].slice.call(box.querySelectorAll('.note')); if(!els.length) return;
   var P=[{k:38,c:5.2,m:1.00,s: 1,ph:0.0},{k:31,c:4.4,m:1.15,s:-1,ph:2.1},{k:44,c:6.0,m:0.90,s: 1,ph:4.3}];
-  var N=els.map(function(el,i){var p=P[i%3];return {el:el,p:p,a:0,va:0,l:0,vl:0,sk:0,cx:0,cy:0,w:0,h:0};});
+  var wall=getComputedStyle(document.querySelector('.uni')).backgroundColor;
+  var N=els.map(function(el,i){var p=P[i%3];
+    var cl=document.createElement('span'),cr=document.createElement('span');
+    cl.className='curl l';cr.className='curl r';cl.setAttribute('aria-hidden','true');cr.setAttribute('aria-hidden','true');
+    el.appendChild(cl);el.appendChild(cr);el.style.setProperty('--wall',wall);
+    return {el:el,p:p,a:0,va:0,l:0,vl:0,sk:0,cx:0,cy:0,w:0,h:0,cl:cl,cr:cr,qL:0,vL:0,qR:0,vR:0};});
   function measure(){N.forEach(function(n){n.cx=n.el.offsetLeft+n.el.offsetWidth/2;n.cy=n.el.offsetTop+n.el.offsetHeight/2;n.w=n.el.offsetWidth;n.h=n.el.offsetHeight;});}
   measure(); addEventListener('resize',measure); addEventListener('load',measure);
   var mx=-9999,my=-9999,pmx=null,pmy=null,mvx=0,mvy=0;
@@ -870,8 +886,21 @@ FIM DO ANTES E DEPOIS GUARDADO -->
         n.el.style.transform='perspective(800px) rotate('+n.a.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg) skewX('+sk.toFixed(2)+'deg)';
         var lift=n.l/34;
         n.el.style.boxShadow=(-n.a*.6).toFixed(1)+'px '+(6+lift*20).toFixed(1)+'px '+(10+lift*26).toFixed(1)+'px -8px rgba(0,0,0,'+(.26-lift*.1).toFixed(3)+')';
-        n.el.style.setProperty('--curl',Math.min(1,lift*1.6+Math.abs(n.va)*.01).toFixed(3));
-        n.el.style.setProperty('--cs',(.35+lift*.9).toFixed(3));
+        /* bordas descolando: a rolagem para baixo levanta mais o canto direito, para cima o esquerdo */
+        var spd=Math.min(1,Math.abs(sp)/850), down=sp>0?1:0, up=sp<0?1:0;
+        var gL=spd*(up*1+down*.35)*p.m, gR=spd*(down*1+up*.35)*p.m;
+        /* o mouse perto de um canto também descola aquele canto */
+        var mspd=Math.min(1,Math.hypot(mvx,mvy)/1500);
+        var bx=r.left+n.cx, by=r.top+n.cy+n.h/2;
+        var dL=Math.hypot(mx-(bx-n.w/2),my-by), dR=Math.hypot(mx-(bx+n.w/2),my-by);
+        gL+=mspd*Math.exp(-dL*dL/(2*120*120))*.9; gR+=mspd*Math.exp(-dR*dR/(2*120*120))*.9;
+        gL+=lift*.35+Math.max(0,-n.a)*.02; gR+=lift*.35+Math.max(0,n.a)*.02;
+        gL+=(Math.sin(t*1.7+p.ph)*.5+.5)*.06; gR+=(Math.sin(t*1.5+p.ph+1)*.5+.5)*.06;
+        n.vL+=((Math.min(1.1,gL)-n.qL)*70-n.vL*9)*dt; n.qL+=n.vL*dt;
+        n.vR+=((Math.min(1.1,gR)-n.qR)*70-n.vR*9)*dt; n.qR+=n.vR*dt;
+        var qL=Math.max(0,Math.min(1.15,n.qL)), qR=Math.max(0,Math.min(1.15,n.qR));
+        n.cl.style.transform='scale('+(qL).toFixed(3)+')';
+        n.cr.style.transform='scale('+(qR).toFixed(3)+')';
       }
     }
     requestAnimationFrame(frame);
