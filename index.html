@@ -295,7 +295,7 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 .checks{list-style:none;margin:0;padding:0}
 .checks li{position:relative;font-size:clamp(17px,1.7vw,19px);line-height:1.35;padding:9px 0 13px;font-weight:500}
 .checks .box{position:absolute;left:-44px;top:8px;width:26px;height:26px;border:2px solid var(--ink);border-radius:5px;rotate:-3deg}
-.checks .box::after{content:"✓";position:absolute;left:3px;top:-14px;font-family:'Open Sans',sans-serif;font-size:26px;font-weight:800;color:var(--seiva);line-height:1;clip-path:inset(0 100% 0 0);transition:clip-path .45s ease}
+.checks .box::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-family:'Open Sans',sans-serif;font-size:18px;font-weight:800;color:#4f6a14;line-height:1;clip-path:inset(0 100% 0 0);transition:clip-path .45s ease}
 .sheet.on .box::after{clip-path:inset(0 0 0 0)}
 .sheet.on li:nth-child(2) .box::after{transition-delay:.35s}
 .sheet.on li:nth-child(3) .box::after{transition-delay:.7s}
