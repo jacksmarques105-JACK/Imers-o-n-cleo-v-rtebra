@@ -401,6 +401,16 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 .planner-foot{font-size:19px;margin:0 0 20px;color:var(--ink)}
 .planner-foot b{color:#7f9a31}
 .planner .btn{width:100%;white-space:nowrap}
+
+/* POST-ITS COM VENTO (mouse + rolagem + inclinação do celular) */
+.uni .notes.messy{position:relative}
+.uni{overflow:clip}
+.uni .turn{z-index:1}
+.uni .how{position:relative;isolation:isolate}
+.uni .how::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:calc(-1 * clamp(40px,5vw,70px));bottom:calc(-1 * clamp(64px,9vw,120px));background:#fff}
+.uni .messy .note{position:relative;transform-origin:50% 6px;will-change:transform;backface-visibility:hidden}
+.uni .messy .note::before{content:"";position:absolute;top:-9px;left:50%;width:62px;height:20px;translate:-50% 0;rotate:-2deg;background:rgba(255,255,255,.55);border:1px solid rgba(0,30,23,.06);box-shadow:0 1px 2px rgba(0,0,0,.08);backdrop-filter:blur(1px)}
+.uni .messy .note::after{content:"";position:absolute;right:0;bottom:0;width:46px;height:46px;pointer-events:none;opacity:var(--curl,0);transform-origin:100% 100%;scale:var(--cs,.4);background:linear-gradient(135deg,rgba(0,0,0,0) 48%,rgba(0,0,0,.10) 50%,rgba(255,255,255,.75) 56%,rgba(240,240,225,.9) 100%);border-top-left-radius:6px 30px}
 @media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.uni .messy .note{translate:none}.uni .notes.messy{gap:18px}.uni .turn{margin:50px auto 40px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Event", "name": "Imersão de Planejamento Estratégico 2027", "startDate": "2027-01-12T09:00:00-03:00", "endDate": "2027-01-12T17:00:00-03:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "organizer": {"@type": "Organization", "name": "Núcleo Vértegra"}, "performer": {"@type": "Person", "name": "Marina Jardim"}, "location": {"@type": "Place", "name": "Wecompany Coworking, Shopping Downtown", "address": {"@type": "PostalAddress", "streetAddress": "Av. das Américas, 500, Bloco 09, Loja 129", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR"}}, "offers": {"@type": "Offer", "price": "497", "priceCurrency": "BRL", "url": "https://pay.kiwify.com.br/toziMoP"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Preciso levar computador?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O Plano Mestre antifalhas é montado no seu computador, junto com a turma. O espaço tem tomadas para todos, para você render o dia todo e levar para casa um sistema já personalizado."}}, {"@type": "Question", "name": "O Plano Mestre antifalhas fica comigo?", "acceptedAnswer": {"@type": "Answer", "text": "Fica. Você monta com os seus dados e usa o ano inteiro, com as revisões já marcadas."}}, {"@type": "Question", "name": "Meu negócio é uma empresa. Serve para mim?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Serve para qualquer tipo de negócio."}}, {"@type": "Question", "name": "O almoço está incluso?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A pausa é das 12h30 às 13h30 e o Shopping Downtown tem várias opções de restaurante perto da sala."}}, {"@type": "Question", "name": "A que horas devo chegar?", "acceptedAnswer": {"@type": "Answer", "text": "A recepção é das 8h às 9h, com café. Começamos às 9h em ponto e encerramos até as 17h."}}]}]}</script>
@@ -806,6 +816,68 @@ FIM DO ANTES E DEPOIS GUARDADO -->
   });
   io.observe(heroBtn); io.observe(inv);
 }
+</script>
+<script>
+/* Post-its que balançam como papel preso por fita: reagem ao mouse, à rolagem e à inclinação do celular */
+(function(){
+  var box=document.querySelector('.uni .notes.messy'); if(!box) return;
+  var els=[].slice.call(box.querySelectorAll('.note')); if(!els.length) return;
+  var P=[{k:38,c:5.2,m:1.00,s: 1,ph:0.0},{k:31,c:4.4,m:1.15,s:-1,ph:2.1},{k:44,c:6.0,m:0.90,s: 1,ph:4.3}];
+  var N=els.map(function(el,i){var p=P[i%3];return {el:el,p:p,a:0,va:0,l:0,vl:0,sk:0,cx:0,cy:0,w:0,h:0};});
+  function measure(){N.forEach(function(n){n.cx=n.el.offsetLeft+n.el.offsetWidth/2;n.cy=n.el.offsetTop+n.el.offsetHeight/2;n.w=n.el.offsetWidth;n.h=n.el.offsetHeight;});}
+  measure(); addEventListener('resize',measure); addEventListener('load',measure);
+  var mx=-9999,my=-9999,pmx=null,pmy=null,mvx=0,mvy=0;
+  addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;},{passive:true});
+  var lastY=scrollY,sv=0;
+  var tilt=0,hasTilt=false;
+  addEventListener('deviceorientation',function(e){if(e.gamma==null)return;hasTilt=true;tilt=Math.max(-30,Math.min(30,e.gamma));},{passive:true});
+  var last=performance.now(),t0=last;
+  function frame(now){
+    var dt=Math.min(.033,(now-last)/1000)||.016; last=now; var t=(now-t0)/1000;
+    var r=box.getBoundingClientRect();
+    var vis=r.bottom>-200&&r.top<innerHeight+200;
+    if(pmx!==null&&mx>-9000){mvx+=((mx-pmx)/dt-mvx)*.35;mvy+=((my-pmy)/dt-mvy)*.35;}else{mvx*=.9;mvy*=.9;}
+    pmx=mx>-9000?mx:null;pmy=my;
+    var dy=scrollY-lastY; lastY=scrollY; sv+=((dy/dt)-sv)*.25;
+    if(vis){
+      for(var i=0;i<N.length;i++){
+        var n=N[i],p=n.p;
+        var x=r.left+n.cx,y=r.top+n.cy;
+        var dx=mx-x,dyy=my-y,d2=dx*dx+dyy*dyy;
+        var inf=Math.exp(-d2/(2*240*240));
+        var near=Math.exp(-d2/(2*110*110));
+        /* vento do mouse: empurra para o lado do movimento e levanta a ponta de baixo */
+        var fa=mvx*inf*.03 + (dyy>0?1:-1)*mvy*near*.004*(dx>0?-1:1);
+        var fl=Math.min(1,Math.hypot(mvx,mvy)/1400)*inf*150;
+        /* rolagem: ar passando por baixo do papel */
+        var sp=Math.max(-3000,Math.min(3000,sv));
+        fa+=sp*.0035*p.s;
+        fl+=Math.min(1,Math.abs(sp)/1800)*80;
+        /* celular inclinado */
+        if(hasTilt) fa+=tilt*.9;
+        /* brisa leve sempre presente */
+        fa+=Math.sin(t*1.3+p.ph)*1.6+Math.sin(t*2.9+p.ph*1.7)*.7;
+        fl+=(Math.sin(t*1.1+p.ph)*.5+.5)*3;
+        /* mola com inércia (papel preso no topo) */
+        n.va+=((-p.k*n.a)-(p.c*n.va)+fa*6)/p.m*dt;
+        n.a+=n.va*dt;
+        n.vl+=((-p.k*.8*n.l)-(p.c*1.1*n.vl)+fl*4)/p.m*dt;
+        n.l+=n.vl*dt;
+        if(n.a>16){n.a=16;n.va*=-.3;} if(n.a<-16){n.a=-16;n.va*=-.3;}
+        if(n.l<0){n.l=0;if(n.vl<0)n.vl*=-.25;} if(n.l>34){n.l=34;n.vl*=-.3;}
+        n.sk+=((n.va*.06)-n.sk)*.2;
+        var rx=-n.l, sk=Math.max(-6,Math.min(6,n.sk));
+        n.el.style.transform='perspective(800px) rotate('+n.a.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg) skewX('+sk.toFixed(2)+'deg)';
+        var lift=n.l/34;
+        n.el.style.boxShadow=(-n.a*.6).toFixed(1)+'px '+(6+lift*20).toFixed(1)+'px '+(10+lift*26).toFixed(1)+'px -8px rgba(0,0,0,'+(.26-lift*.1).toFixed(3)+')';
+        n.el.style.setProperty('--curl',Math.min(1,lift*1.6+Math.abs(n.va)*.01).toFixed(3));
+        n.el.style.setProperty('--cs',(.35+lift*.9).toFixed(3));
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
