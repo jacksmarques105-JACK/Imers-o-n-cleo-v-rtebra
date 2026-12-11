@@ -395,7 +395,7 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 .uni > .wrap > .col:first-child{text-align:center;margin-inline:auto;max-width:860px}
 .uni > .wrap > .col:first-child .lead{margin-inline:auto}
 .uni .h2-2l{margin-bottom:60px}
-.br-d{display:none}@media(min-width:861px){.uni > .wrap > .col:first-child{max-width:none}.uni .h2-2l{max-width:none;font-size:clamp(34px,3.6vw,50px);white-space:nowrap}.uni .h2-2l .br-d{display:inline}.uni > .wrap > .col:first-child .lead{max-width:min(740px,54vw)}}
+.br-d{display:none}@media(min-width:861px){.uni > .wrap > .col:first-child{max-width:none}.uni .h2-2l{max-width:none;font-size:clamp(34px,3.6vw,50px);white-space:nowrap}.uni .h2-2l .br-d,.build-close .br-d{display:inline}.uni > .wrap > .col:first-child .lead{max-width:min(740px,54vw)}}
 .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,70px);align-items:center}
 .planner{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 30px 30px;box-shadow:0 24px 40px -28px rgba(0,30,23,.4)}
 .planner .steps2{margin:0 0 22px}
@@ -435,6 +435,7 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 .uni .turn .big{color:#fff;max-width:760px;margin:0 auto}
 .uni .turn .big b{color:var(--clar)}
 .uni .turn + .how{margin-top:clamp(40px,5vw,70px)}
+.build-foot{display:flex;flex-direction:column;align-items:center}.build-foot .steps2{align-self:stretch}.build-foot .build-close{text-align:center;max-width:none;margin-inline:auto;text-wrap:balance}
 @media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.uni .messy .note{translate:none}.uni .notes.messy{gap:18px}.uni .turn{margin:60px 0 0}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Event", "name": "Imersão de Planejamento Estratégico 2027", "startDate": "2027-01-12T09:00:00-03:00", "endDate": "2027-01-12T17:00:00-03:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "organizer": {"@type": "Organization", "name": "Núcleo Vértegra"}, "performer": {"@type": "Person", "name": "Marina Jardim"}, "location": {"@type": "Place", "name": "Wecompany Coworking, Shopping Downtown", "address": {"@type": "PostalAddress", "streetAddress": "Av. das Américas, 500, Bloco 09, Loja 129", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR"}}, "offers": {"@type": "Offer", "price": "497", "priceCurrency": "BRL", "url": "https://pay.kiwify.com.br/toziMoP"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Preciso levar computador?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O Plano Mestre antifalhas é montado no seu computador, junto com a turma. O espaço tem tomadas para todos, para você render o dia todo e levar para casa um sistema já personalizado."}}, {"@type": "Question", "name": "O Plano Mestre antifalhas fica comigo?", "acceptedAnswer": {"@type": "Answer", "text": "Fica. Você monta com os seus dados e usa o ano inteiro, com as revisões já marcadas."}}, {"@type": "Question", "name": "Meu negócio é uma empresa. Serve para mim?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Serve para qualquer tipo de negócio."}}, {"@type": "Question", "name": "O almoço está incluso?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A pausa é das 12h30 às 13h30 e o Shopping Downtown tem várias opções de restaurante perto da sala."}}, {"@type": "Question", "name": "A que horas devo chegar?", "acceptedAnswer": {"@type": "Answer", "text": "A recepção é das 8h às 9h, com café. Começamos às 9h em ponto e encerramos até as 17h."}}]}]}</script>
@@ -549,7 +550,7 @@ FIM DO ANTES E DEPOIS GUARDADO -->
           <li><h3>Metas destrinchadas de T1 a T4</h3><p>Suas metas divididas por trimestre, com ações para as áreas da empresa que mais precisam de atenção.</p></li>
           <li><h3>Revisões já na sua agenda</h3><p>Todas as datas para olhar os números, entender se a direção está certa e corrigir o que for preciso ao longo de 2027.</p></li>
         </ol>
-        <p class="build-close">Você sai de lá com o seu ano estruturado estrategicamente e um sistema de planejamento pronto para usar.</p>
+        <p class="build-close">Você sai de lá com o seu ano estruturado estrategicamente<br class="br-d"> e um sistema de planejamento pronto para usar.</p>
         <a class="btn" data-buy href="#investimento">Garantir minha vaga</a>
     </div>
   </div>
