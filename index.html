@@ -379,7 +379,7 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 @media(max-width:860px){.build-in{grid-template-columns:minmax(0,1fr)}.doc{rotate:0deg;margin:0 0 56px;order:3}.build-in{gap:0}.build-txt{display:contents}.build-txt h2{order:1}.build .lead{order:2}.steps2{order:4}.build .btn{order:5;justify-self:start}.build .sub{order:6}.doc-body{gap:12px}.doc-note{right:8px}}
 @media(max-width:420px){.doc-body{padding:14px;gap:10px}.blk{padding:10px 10px 12px}.blk h4{font-size:13px}.q{height:70px}.rev{font-size:12px}}
 
-.uni .notes.messy{gap:10px;margin:36px 0 10px}
+.uni .notes.messy{gap:10px;margin:36px auto 10px}
 .uni .messy .note{opacity:.72;filter:saturate(.6);box-shadow:0 6px 10px -8px rgba(0,0,0,.25)}
 .uni .messy .note:nth-child(1){rotate:-6deg;translate:0 8px}
 .uni .messy .note:nth-child(2){rotate:4deg;translate:-6px -6px}
@@ -389,6 +389,8 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 .uni .turn::before,.uni .turn::after{content:"";position:absolute;left:50%;width:2px;height:40px;background:#7f9a31;translate:-50% 0}
 .uni .turn::before{top:-40px}.uni .turn::after{bottom:-40px}
 .uni .turn .big{margin:0}
+.uni > .wrap > .col:first-child{text-align:center;margin-inline:auto;max-width:860px}
+.uni > .wrap > .col:first-child .lead{margin-inline:auto}
 .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,70px);align-items:center}
 .planner{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 30px 30px;box-shadow:0 24px 40px -28px rgba(0,30,23,.4)}
 .planner .steps2{margin:0 0 22px}
@@ -628,7 +630,7 @@ FIM DA FAIXA GUARDADA -->
 
 <section class="final">
   <div class="wrap final-in">
-    <h2><strong>Janeiro vai começar<br> de qualquer jeito.</strong> <b>Que ele comece<br> com um plano antifalhas.</b></h2>
+    <h2><strong>Janeiro vai começar<br> de qualquer jeito.</strong> <b>Que ele comece com um<br> plano blindado antifalhas.</b></h2>
     <div class="ticket">
       <p class="t-date">12 de janeiro de 2027</p>
       <p class="t-info">Terça-feira, das 9h às 17h<br>Wecompany Coworking<br>Barra da Tijuca, Rio de Janeiro</p>
