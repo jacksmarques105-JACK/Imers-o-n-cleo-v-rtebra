@@ -159,7 +159,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #2f6fdb;outline-offset:4
 .final-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:clamp(32px,4vw,56px);align-items:center}
 .final h2{font-size:clamp(32px,3.8vw,52px);text-wrap:nowrap;margin:0;line-height:1.06}
 .final h2 strong,.final h2 b{display:block}
-.final h2 b{margin-top:.14em;font-size:.86em}
+.final h2 b{margin-top:.16em;font-size:.718em}
 .ticket{background:#fff;border-radius:20px;padding:clamp(26px,3vw,36px);box-shadow:0 30px 50px -34px rgba(0,30,23,.45);border-top:6px solid var(--ink)}
 .t-date{margin:0;font-size:clamp(22px,2.2vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
 .t-info{margin:8px 0 24px;color:var(--mute);font-size:16px;line-height:1.5}
@@ -345,7 +345,9 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 @media(max-width:860px){.fit-in{grid-template-columns:minmax(0,1fr)}.sheet{padding-left:60px;rotate:0deg}.plan{width:min(100%,250px);margin-top:10px}}
 /* CONSTRUÇÃO */
 .build-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,80px);align-items:center}
-.build .lead{margin:0 0 26px}
+.build .lead{margin:0 0 14px}
+.build-intro{margin:0 0 26px}.build-intro p.mute{margin:0 0 10px}
+@media(min-width:861px){.build-intro p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}.build-foot{grid-column:1/-1}.build-foot .steps2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px}.build-foot .steps2 li{border-bottom:1px solid var(--line)}.build-foot .build-close{max-width:none}}
 .steps2{list-style:none;margin:0 0 34px;padding:0;counter-reset:s}
 .steps2 li{counter-increment:s;position:relative;padding:14px 0 14px 48px;border-top:1px solid var(--line)}
 .steps2 li:last-child{border-bottom:1px solid var(--line)}
@@ -376,7 +378,7 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 .rev li.ok::before{background:var(--ink);border-color:var(--ink)}
 .rev b{display:inline-block;margin-left:4px;background:var(--clar);font-size:11px;padding:1px 6px;border-radius:4px}
 .doc-note{position:absolute;right:-18px;bottom:-46px;background:var(--yel2);font-family:'Open Sans',sans-serif;font-style:italic;font-size:16px;font-weight:700;padding:12px 16px 14px;rotate:-4deg;box-shadow:0 10px 16px -10px rgba(0,0,0,.35);max-width:170px;line-height:1.05}
-@media(max-width:860px){.build-in{grid-template-columns:minmax(0,1fr)}.doc{rotate:0deg;margin:0 0 56px;order:3}.build-in{gap:0}.build-txt{display:contents}.build-txt h2{order:1}.build .lead{order:2}.steps2{order:4}.build .btn{order:5;justify-self:start}.build .sub{order:6}.doc-body{gap:12px}.doc-note{right:8px}}
+@media(max-width:860px){.build-in{grid-template-columns:minmax(0,1fr)}.doc{rotate:0deg;margin:0 0 56px;order:3}.build-in{gap:0}.build-txt{display:contents}.build-txt h2{order:1}.build-intro{order:2}.build-foot{order:4}.build .sub{order:6}.doc-body{gap:12px}.doc-note{right:8px}}
 @media(max-width:420px){.doc-body{padding:14px;gap:10px}.blk{padding:10px 10px 12px}.blk h4{font-size:13px}.q{height:70px}.rev{font-size:12px}}
 
 .uni .notes.messy{gap:10px;margin:36px auto 10px}
@@ -484,15 +486,11 @@ FIM DA FAIXA GUARDADA -->
   <div class="wrap build-in">
     <div class="build-txt">
       <h2>O que você <b>leva para casa</b></h2>
-      <p class="lead mute">Um dia inteiro para olhar para o seu negócio de forma estratégica e montar o seu <b>Plano Mestre antifalhas de 2027</b>. No dia 12 de janeiro, a Marina Jardim vai te guiar, passo a passo, junto com toda a turma. No seu notebook, você alimenta um sistema com os seus próprios dados e com tudo o que aprender ali, para montar um planejamento realmente antifalhas.</p>
-      <ol class="steps2">
-        <li><h3>O balanço do seu 2026</h3><p>O que funcionou, o que travou e o que não vale a pena repetir.</p></li>
-        <li><h3>Os seus números de 2027</h3><p>Quais números acompanhar para terminar 2027 cumprindo a sua meta.</p></li>
-        <li><h3>Metas destrinchadas de T1 a T4</h3><p>Suas metas divididas por trimestre, com ações para as áreas da empresa que mais precisam de atenção.</p></li>
-        <li><h3>Revisões já na sua agenda</h3><p>Todas as datas para olhar os números, entender se a direção está certa e corrigir o que for preciso ao longo de 2027.</p></li>
-      </ol>
-      <p class="build-close">Você sai de lá com o seu ano estruturado estrategicamente e um sistema de planejamento pronto para usar.</p>
-      <a class="btn" data-buy href="#investimento">Garantir minha vaga</a>
+      <div class="build-intro">
+        <p class="lead">Um dia inteiro para olhar para o seu negócio de forma estratégica e montar o seu <b>Plano Mestre antifalhas de 2027</b>.</p>
+        <p class="mute">No dia 12 de janeiro, a Marina Jardim vai te guiar, passo a passo, junto com toda a turma.</p>
+        <p class="mute">No seu notebook, você alimenta um sistema com os seus próprios dados e com tudo o que aprender ali, para montar um planejamento realmente antifalhas.</p>
+      </div>
     </div>
     <figure class="doc" aria-label="Ilustração do Plano Mestre antifalhas com balanço de 2026, metas por trimestre, calendário de 2027 e revisões marcadas">
       <div class="doc-bar"><span></span><span></span><span></span><b>Plano Mestre antifalhas 2027</b></div>
@@ -508,6 +506,16 @@ FIM DA FAIXA GUARDADA -->
       </div>
       <figcaption class="doc-note">sistema seu, com seus dados</figcaption>
     </figure>
+    <div class="build-foot">
+        <ol class="steps2">
+          <li><h3>O balanço do seu 2026</h3><p>O que funcionou, o que travou e o que não vale a pena repetir.</p></li>
+          <li><h3>Os seus números de 2027</h3><p>Quais números acompanhar para terminar 2027 cumprindo a sua meta.</p></li>
+          <li><h3>Metas destrinchadas de T1 a T4</h3><p>Suas metas divididas por trimestre, com ações para as áreas da empresa que mais precisam de atenção.</p></li>
+          <li><h3>Revisões já na sua agenda</h3><p>Todas as datas para olhar os números, entender se a direção está certa e corrigir o que for preciso ao longo de 2027.</p></li>
+        </ol>
+        <p class="build-close">Você sai de lá com o seu ano estruturado estrategicamente e um sistema de planejamento pronto para usar.</p>
+        <a class="btn" data-buy href="#investimento">Garantir minha vaga</a>
+    </div>
   </div>
 </section>
 
