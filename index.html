@@ -426,7 +426,16 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
  linear-gradient(to top right,transparent 50%,rgba(0,0,0,.22) 50%,rgba(255,255,255,.95) 58%,#f7f8ef 78%,#e9ecdc 100%);
  border-top-right-radius:2px 74px;filter:drop-shadow(3px -3px 4px rgba(0,0,0,.12))}
 .uni .messy .tape{z-index:3;pointer-events:none;position:absolute;top:-9px;left:50%;width:62px;height:20px;translate:-50% -50%;background:rgba(255,255,255,.55);border:1px solid rgba(0,30,23,.06);box-shadow:0 1px 2px rgba(0,0,0,.08);backdrop-filter:blur(1px)}
-@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.uni .messy .note{translate:none}.uni .notes.messy{gap:18px}.uni .turn{margin:50px auto 40px}}
+
+/* FAIXA VERDE (reativada a pedido do Jack em 11/12) como fundo da frase de virada */
+.uni .turn{max-width:none;margin:90px 0 0;padding:clamp(70px,9vw,110px) 0;isolation:isolate}
+.uni .turn::before,.uni .turn::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);width:auto;height:auto;translate:none;z-index:-1}
+.uni .turn::before{background:var(--deep)}
+.uni .turn::after{background:url("img/quote-bg.webp") center/cover no-repeat;filter:grayscale(1);opacity:.16}
+.uni .turn .big{color:#fff;max-width:760px;margin:0 auto}
+.uni .turn .big b{color:var(--clar)}
+.uni .turn + .how{margin-top:clamp(40px,5vw,70px)}
+@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.uni .messy .note{translate:none}.uni .notes.messy{gap:18px}.uni .turn{margin:60px 0 0}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Event", "name": "Imersão de Planejamento Estratégico 2027", "startDate": "2027-01-12T09:00:00-03:00", "endDate": "2027-01-12T17:00:00-03:00", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "organizer": {"@type": "Organization", "name": "Núcleo Vértegra"}, "performer": {"@type": "Person", "name": "Marina Jardim"}, "location": {"@type": "Place", "name": "Wecompany Coworking, Shopping Downtown", "address": {"@type": "PostalAddress", "streetAddress": "Av. das Américas, 500, Bloco 09, Loja 129", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR"}}, "offers": {"@type": "Offer", "price": "497", "priceCurrency": "BRL", "url": "https://pay.kiwify.com.br/toziMoP"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Preciso levar computador?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O Plano Mestre antifalhas é montado no seu computador, junto com a turma. O espaço tem tomadas para todos, para você render o dia todo e levar para casa um sistema já personalizado."}}, {"@type": "Question", "name": "O Plano Mestre antifalhas fica comigo?", "acceptedAnswer": {"@type": "Answer", "text": "Fica. Você monta com os seus dados e usa o ano inteiro, com as revisões já marcadas."}}, {"@type": "Question", "name": "Meu negócio é uma empresa. Serve para mim?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Serve para qualquer tipo de negócio."}}, {"@type": "Question", "name": "O almoço está incluso?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A pausa é das 12h30 às 13h30 e o Shopping Downtown tem várias opções de restaurante perto da sala."}}, {"@type": "Question", "name": "A que horas devo chegar?", "acceptedAnswer": {"@type": "Answer", "text": "A recepção é das 8h às 9h, com café. Começamos às 9h em ponto e encerramos até as 17h."}}]}]}</script>
 </head>
